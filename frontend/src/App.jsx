@@ -17,7 +17,8 @@ import Profile from './components/Profile';
 import { AuthProvider, useAuth } from './context/AuthContext';
 
 // API configuration
-axios.defaults.baseURL = 'http://localhost:5000/api';
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+axios.defaults.baseURL = `${API_URL}/api`;
 
 function App() {
   return (
